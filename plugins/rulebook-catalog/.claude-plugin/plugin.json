@@ -1,0 +1,8 @@
+{
+  "name": "rulebook-catalog",
+  "description": "Transcribes catalogs from rulebooks (PDF + text) into a project's data files, with page references and table verification.",
+  "version": "1.0.0",
+  "author": {
+    "name": "GrimReaper84"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "java-workflow",
+  "description": "Feature workflow for Java/JavaFX projects: analysis, plan, implementation and fresh-context review, with approvals by the user.",
+  "version": "1.0.0",
+  "author": {
+    "name": "GrimReaper84"
+  }
+}

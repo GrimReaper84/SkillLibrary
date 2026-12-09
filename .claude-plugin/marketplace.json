@@ -1,0 +1,28 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "skill-library",
+  "description": "Personal workflow skills: project onboarding, a Java/JavaFX feature workflow and rulebook catalog extraction.",
+  "owner": {
+    "name": "GrimReaper84"
+  },
+  "plugins": [
+    {
+      "name": "project-setup",
+      "description": "Onboarder that sets up and later refines a project's standardized rules file (.claude/project-rules.md), and library-feedback to record lessons as proposals for the skill library.",
+      "source": "./plugins/project-setup",
+      "category": "productivity"
+    },
+    {
+      "name": "java-workflow",
+      "description": "Feature workflow for Java/JavaFX projects: analysis, plan, implementation and fresh-context review, with approvals by the user.",
+      "source": "./plugins/java-workflow",
+      "category": "development"
+    },
+    {
+      "name": "rulebook-catalog",
+      "description": "Transcribes catalogs from rulebooks (PDF + text) into a project's data files, with page references and table verification.",
+      "source": "./plugins/rulebook-catalog",
+      "category": "development"
+    }
+  ]
+}
