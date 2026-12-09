@@ -1,8 +1,9 @@
 {
   "name": "project-setup",
   "description": "Onboarder that sets up and later refines a project's standardized rules file (.claude/project-rules.md), and library-feedback to record lessons as proposals for the skill library.",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "author": {
     "name": "GrimReaper84"
-  }
+  },
+  "license": "MIT"
 }

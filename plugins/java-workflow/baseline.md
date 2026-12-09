@@ -80,6 +80,11 @@ counts, not the documentation.
 - **Null handling** (with NullAway): check nullable fields **directly** (`if (field == null) return;`);
   no local helper variable just for NullAway. Only if a lambda captures the field and NullAway really
   fails the build, solve it structurally.
+- **Static analysis findings on intended code** (Error Prone, NullAway, Sonar, …): only if the flagged
+  code is deliberate, suppress that one check at the smallest enclosing declaration with a comment
+  giving the reason – e.g. `@SuppressWarnings("ReferenceEquality")` on the method when `==` means the
+  same instance. Never as a shortcut around a fixable finding, and never disable a check globally in
+  the build configuration, because it catches real bugs everywhere else.
 - **Javadoc** for public and domain-relevant APIs: purpose, rule reference (source + page + own
   words), preconditions, deliberate deviations. Do not repeat the method name.
 - **Modern Java:** code targets the language level of the project's Java version (project rules

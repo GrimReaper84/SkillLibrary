@@ -18,7 +18,7 @@ user's workflow skills. See `README.md` for structure and use.
   (`plugins/java-workflow/baseline.md`, `project-rules-template.md`), never the block, then run
   `python3 scripts/sync_includes.py`. A skill that needs another skill's instructions invokes it with
   the Skill tool (`java-workflow:java-code-quality-reviewer`) instead of reading its file.
-- After a change: `python3 scripts/sync_includes.py --check`, `claude plugin validate .` and `claude plugin validate plugins/<plugin>`, then raise
+- After a change: `python3 scripts/sync_includes.py --check` (also catches broken skill frontmatter), `claude plugin validate .` and `claude plugin validate plugins/<plugin>`, then raise
   the plugin's `version` (semver: wording fix = patch, new rule/step = minor, changed section
   contract = major).
 - Proposals from projects arrive in `<project>/LIBRARY_FEEDBACK.md`; process them with the

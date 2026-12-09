@@ -56,7 +56,7 @@ description, so "leg los" after a plan still triggers the developer.
 1. Edit it here. Shared content (`plugins/java-workflow/baseline.md`, the project rules template) is
    embedded into the skills between `<!-- BEGIN INCLUDE … -->` markers, because a skill cannot read
    files outside the project it runs in. Edit the source file, never the embedded block, then run
-   `python3 scripts/sync_includes.py` (`--check` only reports stale blocks).
+   `python3 scripts/sync_includes.py` (`--check` only reports stale blocks; both modes also check every skill's YAML frontmatter, needs PyYAML).
 2. Try it without installing: `claude --plugin-dir ~/IdeaProjects/SkillLibrary/plugins/java-workflow`
    (loads the working copy for one session).
 3. Validate: `claude plugin validate .` (marketplace) and `claude plugin validate plugins/<plugin>`.
@@ -80,3 +80,7 @@ lesson learned                                   process-library-feedback (local
 
 In a project: "das sollte in die Bibliothek" (or "add this to the library"). Here: "process the
 feedback". Project-only lessons go into the project's rules file, never into this library.
+
+## License
+
+MIT – see [LICENSE](LICENSE).

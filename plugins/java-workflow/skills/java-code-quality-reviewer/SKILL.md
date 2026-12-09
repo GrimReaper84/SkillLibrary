@@ -1,6 +1,6 @@
 ---
 name: java-code-quality-reviewer
-description: Reviews Java/JavaFX code for code quality, maintainability, testability, project conventions and fidelity to the project's sources of truth, and delivers prioritized, evidenced findings – either as a review for the user or as bounded implementation orders for java-developer. Use this skill when the user wants code assessed ("look at this class", "how is the code quality", "what should we clean up", "schau dir mal die Klasse an", going through SonarQube findings, review after a feature) without code being changed directly. Also runs as the automatic final review in diff mode (fresh agent: plan fidelity, then needless complexity) at the end of every implementation by java-developer.
+description: Reviews Java/JavaFX code for code quality, maintainability, testability, project conventions and fidelity to the project's sources of truth, and delivers prioritized, evidenced findings – either as a review for the user or as bounded implementation orders for java-developer. Use this skill when the user wants code assessed ("look at this class", "how is the code quality", "what should we clean up", "schau dir mal die Klasse an", going through SonarQube findings, review after a feature) without code being changed directly. Also runs as the automatic final review in diff mode (in a fresh agent, plan fidelity first, then needless complexity) at the end of every implementation by java-developer.
 ---
 
 # Code quality review
@@ -213,6 +213,11 @@ counts, not the documentation.
 - **Null handling** (with NullAway): check nullable fields **directly** (`if (field == null) return;`);
   no local helper variable just for NullAway. Only if a lambda captures the field and NullAway really
   fails the build, solve it structurally.
+- **Static analysis findings on intended code** (Error Prone, NullAway, Sonar, …): only if the flagged
+  code is deliberate, suppress that one check at the smallest enclosing declaration with a comment
+  giving the reason – e.g. `@SuppressWarnings("ReferenceEquality")` on the method when `==` means the
+  same instance. Never as a shortcut around a fixable finding, and never disable a check globally in
+  the build configuration, because it catches real bugs everywhere else.
 - **Javadoc** for public and domain-relevant APIs: purpose, rule reference (source + page + own
   words), preconditions, deliberate deviations. Do not repeat the method name.
 - **Modern Java:** code targets the language level of the project's Java version (project rules
